@@ -1,0 +1,31 @@
+  GNU nano 6.2             /var/ossec/etc/rules/local_rules.xml
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="windows,authentication_failed,brute_force,">
+
+  <!-- Rule 1: Match a single Windows failed login (Event ID 4625) -->
+  <rule id="100001" level="5">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4625$</field>
+    <description>Windows: Failed logon attempt - $(win.eventdata.targetUserName)</de>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 2: Fire HIGH alert if 5+ failures in 60s from same source IP -->
+  <!-- NOTE: frequency and timeframe are ATTRIBUTES on <rule>, not child elements -->
+  <rule id="100002" level="12" frequency="5" timeframe="60">
+    <if_matched_sid>100001</if_matched_sid>
+    <same_source_ip />
+    <description>Windows: Brute force detected - 5+ failed logons in 60s from same s>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+</group>
