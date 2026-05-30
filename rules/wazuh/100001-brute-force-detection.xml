@@ -21,8 +21,8 @@
   <!-- NOTE: frequency and timeframe are ATTRIBUTES on <rule>, not child elements -->
   <rule id="100002" level="12" frequency="5" timeframe="60">
     <if_matched_sid>100001</if_matched_sid>
-    <same_source_ip />
-    <description>Windows: Brute force detected - 5+ failed logons in 60s from same s>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>Windows: Brute force detected - 5+ failed logons in 60s from $(win.eventdata.ipAddress)</description>
     <mitre>
       <id>T1110.001</id>
     </mitre>
